@@ -7,7 +7,12 @@
 - **웹에서 보기:** https://gywn000929-bot.github.io/claude-manual/
 - **내 PC에서 보기:** `index.html`을 내려받아 더블클릭하면 브라우저로 열립니다.
 
-## 들어 있는 것
+## 도구 교육 (다음 단계)
+
+- **웹에서 보기:** https://gywn000929-bot.github.io/claude-manual/tools.html
+- 터미널 기초, VS Code, Git·GitHub 실전, Claude Code(설치·권한·CLAUDE.md·단축키), 터미널 연습장, Claude Code 실습, 학습 로드맵, 용어 사전
+
+## 들어 있는 것 (7일 초급 과정)
 
 - Day 1~7 강의 노트 (왜 필요한가 · 비유 · 화면 순서 · 강의 대본 · 예상 질문 · 퀴즈)
 - 목요일 강의 진행안 (60분 시간표, 체크리스트)
