@@ -2,6 +2,13 @@
 
 컴퓨터 기초부터 Microsoft 365, Claude 사용법, 커넥터 보안, 실전 부탁 문장, 마크다운·HTML, GitHub 기초까지 7일 과정으로 정리한 초급 교육 매뉴얼입니다.
 
+## 배우는 순서
+
+1. **0단계 · 처음부터 차근차근** (컴퓨터란 무엇인지, 화면·마우스·키보드, 파일·폴더, 저장, OneDrive에 저장하면 좋은 이유)
+   https://gywn000929-bot.github.io/claude-manual/basics.html
+2. **7일 초급 과정** (Claude 업무 자동화): https://gywn000929-bot.github.io/claude-manual/
+3. **도구 교육** (터미널·VS Code·Git·Claude Code): https://gywn000929-bot.github.io/claude-manual/tools.html
+
 ## 보는 법
 
 - **웹에서 보기:** https://gywn000929-bot.github.io/claude-manual/

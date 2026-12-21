@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>처음부터 차근차근 · 컴퓨터와 OneDrive</title>
+<meta name="claude:search" content="컴퓨터가 무엇인지부터 화면, 마우스·키보드, 파일과 폴더, 저장, 그리고 OneDrive에 저장하면 좋은 이유까지 한 화면에 한 가지씩 넘겨 보는 왕초보 컴퓨터 교육 페이지입니다. 사무실 비유, 따라 하기, 마우스 연습 칸, 짧은 확인 문제가 있고 7일 Claude 과정과 도구 교육으로 이어집니다.">
+<style>
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+:root{--navy:#1B3A6B;--navy2:#2E5C8A;--navy3:#4A7AAD;--navy4:#7EB3E8;--light:#EEF3FA;--accent:#D4E4F7;--text:#141414;--gray:#414951;--bg:#f5f7fa;--border:#D0DFF0;--green:#2E7D32;--greenbg:#E8F5E9;--red:#C62828;--redbg:#FDECEC;--tip:#FFF8E1;--tipb:#F9A825;--clay:#D97757;--sky:#0F6CBD;
+--font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
+body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:17px;font-weight:500;word-break:keep-all;letter-spacing:-.01em;overflow-x:clip}
+button{font-weight:600;font-family:inherit}
+:focus-visible{outline:3px solid #265c47;outline-offset:3px}
+#sidebar{width:272px;background:linear-gradient(180deg,#16315C,#1B3A6B);display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:100}
+#sb-head{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.13);color:#fff}
+#sb-head .brand{font-size:13px;letter-spacing:1px;color:#eef3fa}
+#sb-head h2{font-size:16px;margin-top:5px;line-height:1.4}
+#nav{flex:1;overflow-y:auto;padding:10px 0 16px}
+.ch{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:#f1f5fb;padding:10px 18px;cursor:pointer;font-size:15.5px;font-weight:500}
+.ch:hover{background:rgba(255,255,255,.07)}
+.ch.on{background:rgba(255,255,255,.12);border-left-color:var(--navy4);font-weight:700;color:#fff}
+.ch .dots{display:flex;gap:4px;margin:6px 0 0 30px}
+.ch .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ch .dots i.d{background:var(--navy4)}
+.ch .dots i.c{background:#fff}
+#sb-foot{padding:12px 18px 18px;border-top:1px solid rgba(255,255,255,.13);display:flex;flex-direction:column;gap:6px}
+#sb-foot a{color:#fff;font-size:14px;text-decoration:none;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:8px}
+#main{margin-left:272px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+#top{background:#fff;border-bottom:1px solid var(--border);padding:0 32px;height:60px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+#menu{display:none;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+#top h1{font-size:17px;color:var(--navy);flex:1}
+.pl{font-size:13.5px;color:var(--gray);white-space:nowrap}
+.pb{width:140px;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--navy2),var(--navy4));transition:width .4s}
+#content{padding:28px 32px 40px;max-width:900px;width:100%}
+/* 계단 (첫 화면) */
+.stairs{display:flex;align-items:flex-end;gap:6px;margin:18px 0 6px;height:190px}
+.stair{flex:1;background:var(--navy2);color:#fff;border-radius:8px 8px 0 0;padding:8px 6px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;cursor:pointer;border:0;font-weight:600}
+.stair b{font-size:20px;display:block}
+.stair.done{background:var(--navy4);color:var(--navy)}
+.stair.next{background:var(--clay)}
+.stair.goal{background:#16315C}
+/* 단계 카드 */
+.crumb{font-size:14px;color:var(--navy2);font-weight:700;margin-bottom:8px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px 30px;box-shadow:0 2px 10px rgba(27,58,107,.06)}
+.card h2{font-size:28px;line-height:1.25;color:var(--navy);margin-bottom:14px}
+.card p{font-size:17.5px;line-height:1.85;color:#262b33}
+.card p+p{margin-top:10px}
+.one{background:var(--light);border-radius:12px;padding:14px 18px;font-size:18px;line-height:1.7;color:var(--navy);font-weight:700;margin:4px 0 16px}
+.one::before{content:'한 줄로 ';display:block;font-size:13px;color:var(--navy3);font-weight:800;letter-spacing:.5px}
+.ana{background:var(--tip);border-left:4px solid var(--tipb);border-radius:10px;padding:14px 18px;font-size:17px;line-height:1.8;color:#4a3b10;margin:14px 0}
+.ana::before{content:'🧩 비유';display:block;font-size:13px;font-weight:800;color:#8a5a00;margin-bottom:2px}
+.say{background:#FBF1EC;border:1.5px solid var(--clay);border-radius:12px;padding:14px 18px;margin:16px 0 0;font-size:17px;line-height:1.8;color:#3a2a22}
+.say::before{content:'🎤 계장님께 이렇게 말하세요';display:block;font-size:13.5px;font-weight:800;color:#a2502f;margin-bottom:4px}
+.tip{background:var(--tip);border-left:3px solid var(--tipb);border-radius:6px;padding:11px 14px;margin-top:14px;font-size:15.5px;line-height:1.7}
+.warn{background:#FFF3E0;border-left:3px solid #E65100;border-radius:6px;padding:11px 14px;margin-top:14px;font-size:15.5px;line-height:1.7}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.flow div{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:14px 10px;text-align:center;font-size:15px;line-height:1.5;position:relative}
+.flow div b{display:block;font-size:30px;margin-bottom:4px}
+.flow div strong{color:var(--navy);font-size:16px;display:block}
+.flow div:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--navy3);font-weight:800;font-size:18px;z-index:1}
+.parts{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.part{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.part .e{font-size:30px;text-align:center}
+.part>div:not(.o)>b{color:var(--navy);font-size:16.5px;display:block}
+.part .o b{color:#3a2c00}
+.part small{color:var(--gray);font-size:14px}
+.part .o{font-size:15.5px;color:#4a3b10;background:var(--tip);border-radius:8px;padding:8px 10px;line-height:1.5}
+ol.do{list-style:none;counter-reset:s;margin:14px 0 4px}
+ol.do>li{counter-increment:s;position:relative;padding:12px 16px 12px 58px;background:var(--bg);border-radius:12px;margin-bottom:8px;font-size:16.5px;line-height:1.7}
+ol.do>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--navy2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.k{display:inline-block;background:#fff;border:1px solid #b9c6d6;border-bottom-width:3px;border-radius:6px;padding:0 7px;font-size:14.5px;font-weight:700;color:#24324a;white-space:nowrap;line-height:1.6}
+.tw{overflow-x:auto;margin:14px 0;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th{background:var(--navy2);color:#fff;padding:10px 14px;text-align:left;font-size:14.5px;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+/* 이유 카드 */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.why div{background:#fff;border:1px solid var(--border);border-top:5px solid var(--sky);border-radius:12px;padding:14px 16px}
+.why>div>b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.why span{font-size:15.5px;line-height:1.65;color:var(--gray)}
+.why i{font-style:normal;font-size:26px;display:block;margin-bottom:4px}
+/* 창 버튼 그림 */
+.winbar{display:flex;align-items:center;background:#f3f3f3;border:1px solid #d0d0d0;border-radius:10px 10px 0 0;max-width:520px;margin:14px 0 0}
+.winbar span{flex:1;padding:8px 12px;font-size:14px;color:#333}
+.winbar em{font-style:normal;width:46px;text-align:center;padding:8px 0;font-size:15px;color:#222}
+.winbar em.x{background:#c42b1c;color:#fff;border-radius:0 10px 0 0}
+.winbody{max-width:520px;border:1px solid #d0d0d0;border-top:0;height:60px;border-radius:0 0 10px 10px;background:#fff}
+/* 마우스 연습 */
+.pad{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:14px 0}
+#target{background:var(--light);border:2px dashed var(--navy3);border-radius:14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;text-align:center;padding:14px;font-size:16px;color:var(--navy)}
+#target .big{font-size:44px}
+.mlog{display:flex;flex-direction:column;gap:6px}
+.mlog div{background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:15.5px;display:flex;justify-content:space-between;gap:8px}
+.mlog div.ok{background:var(--greenbg);border-color:var(--green);color:#1d4d20;font-weight:700}
+/* 확인 문제 */
+.chk{background:#fff;border:1.5px solid var(--navy4);border-radius:12px;padding:14px 18px;margin-top:18px}
+.chk .q{font-size:16.5px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.chk .q::before{content:'✋ 잠깐 확인 · '}
+.chk .opts{display:flex;gap:8px;flex-wrap:wrap}
+.chk button{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0 16px;min-height:46px;font-size:16px;cursor:pointer;color:#222}
+.chk button.r{background:var(--greenbg);border-color:var(--green);color:#1d4d20}
+.chk button.w{background:var(--redbg);border-color:var(--red);color:#7a1a1a}
+.chk .ex{margin-top:10px;font-size:15.5px;line-height:1.7;background:var(--light);border-radius:8px;padding:9px 12px}
+/* 아이콘 읽기 */
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.icons div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;font-size:15px;line-height:1.5}
+.icons b{display:block;font-size:30px}
+/* 다음 길 */
+.path{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.path a{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}
+.path a:hover{border-color:var(--navy3)}
+.path a b{color:var(--navy);font-size:17px;display:block}
+.path a span{font-size:15px;color:var(--gray)}
+.path a .n{font-size:30px}
+/* 아래 넘기기 */
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nb{background:var(--navy2);color:#fff;border:0;border-radius:12px;padding:0 22px;min-height:52px;font-size:17px;cursor:pointer}
+.nb.g{background:#fff;color:var(--navy2);border:1px solid var(--border)}
+.nb:disabled{opacity:.4;cursor:default}
+.where{font-size:14.5px;color:var(--gray)}
+@media(max-width:760px){
+#sidebar{transform:translateX(-100%);transition:transform .2s}
+body.open #sidebar{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
+#main{margin-left:0}#menu{display:block}
+#top{padding:10px 14px;gap:10px}#top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15.5px}
+.pb{width:56px}
+#content{padding:16px 14px 30px}
+.card{padding:20px 18px}.card h2{font-size:23px}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div:nth-child(2)::after{display:none}
+.part{grid-template-columns:44px minmax(0,1fr)}.part .o{grid-column:1/-1}
+.why,.pad{grid-template-columns:minmax(0,1fr)}
+.icons{grid-template-columns:minmax(0,1fr)}
+.stairs{height:150px}.stair{font-size:11px;padding:6px 2px}.stair b{font-size:16px}
+.nb{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="sidebar" aria-label="목차">
+  <div id="sb-head"><div class="brand">STEP 0 · 왕초보</div><h2>처음부터 차근차근<br>컴퓨터와 OneDrive</h2></div>
+  <div id="nav"></div>
+  <div id="sb-foot"><a href="./">📘 다음: 7일 Claude 과정 →</a><a href="tools.html">🛠️ 그다음: 도구 교육 →</a></div>
+</nav>
+<div id="main">
+  <div id="top">
+    <button id="menu" type="button" aria-label="목차 열기">☰ 목차</button>
+    <h1 id="ptitle">처음부터 차근차근</h1>
+    <span class="pl" id="plabel"></span>
+    <div class="pb"><div class="pf" id="pfill"></div></div>
+  </div>
+  <div id="content">
+    <div class="crumb" id="crumb"></div>
+    <div class="card" id="stage" aria-live="polite"></div>
+    <div class="navrow">
+      <button class="nb g" type="button" id="prev">← 이전</button>
+      <span class="where" id="where"></span>
+      <button class="nb" type="button" id="next">다음 →</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('cmbasic.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cmbasic.'+k,JSON.stringify(v))}catch(e){}}};
+const chk=(q,opts,ans,ex)=>`<div class="chk" data-ans="${ans}"><div class="q">${q}</div><div class="opts">${opts.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div class="ex" hidden>${ex}</div></div>`;
+
+const CH=[
+{id:'c0',icon:'🪜',title:'시작하기',steps:[
+{t:'이 페이지는 이렇게 씁니다',h:`<h2>컴퓨터를 하나도 몰라도 괜찮습니다</h2>
+<div class="one">한 화면에 한 가지만. 다 읽으면 아래 [다음 →]을 누르세요.</div>
+<p>이 페이지는 <b>컴퓨터가 무엇인지</b>에서 시작해서, <b>왜 OneDrive에 저장하면 좋은지</b>까지 계단 하나씩 올라갑니다. 다 올라가면 Claude 7일 과정, 그다음 도구 교육으로 이어집니다.</p>
+<div class="stairs" id="stairs"></div>
+<p style="font-size:15px;color:var(--gray)">계단을 누르면 그 장으로 바로 갑니다. 어디까지 봤는지는 이 브라우저가 기억합니다.</p>`}]},
+{id:'c1',icon:'💻',title:'1 · 컴퓨터란 무엇일까',steps:[
+{t:'컴퓨터 = 시킨 일을 빠르게 하는 기계',h:`<h2>컴퓨터는 무엇을 하는 기계일까요?</h2>
+<div class="one">내가 시킨 일을, 아주 빠르게, 시킨 그대로 하는 기계입니다.</div>
+<p>컴퓨터가 하는 일은 사실 네 가지뿐입니다. <b>듣고 → 생각하고 → 보관하고 → 보여줍니다.</b></p>
+<div class="flow"><div><b>⌨️</b><strong>입력</strong>키보드·마우스로<br>내가 말하기</div><div><b>🧠</b><strong>처리</strong>계산하고<br>정리하기</div><div><b>🗄️</b><strong>저장</strong>나중을 위해<br>넣어 두기</div><div><b>🖥️</b><strong>출력</strong>화면·프린터로<br>보여주기</div></div>
+<div class="ana">컴퓨터는 <b>아주 성실한 신입 직원</b>입니다. 계산은 사람보다 수백만 배 빠르지만, <b>시키지 않은 일은 하지 않고</b>, 말을 정확히 해야 알아듣습니다.</div>`},
+{t:'컴퓨터 속 사무실',h:`<h2>컴퓨터 안에는 작은 사무실이 있어요</h2>
+<div class="one">부품 이름은 몰라도 됩니다. "사무실의 무엇"인지만 기억하세요.</div>
+<div class="parts">
+<div class="part"><span class="e">⌨️</span><div><b>키보드 · 마우스</b><small>입력 장치</small></div><div class="o">내가 직원에게 <b>말을 거는 입</b></div></div>
+<div class="part"><span class="e">🧠</span><div><b>CPU (중앙처리장치)</b><small>컴퓨터의 두뇌</small></div><div class="o">일을 처리하는 <b>직원의 머리</b></div></div>
+<div class="part"><span class="e">📋</span><div><b>메모리 (RAM)</b><small>지금 쓰는 자료를 펼쳐 두는 곳</small></div><div class="o"><b>책상 위.</b> 넓을수록 여러 일을 동시에. <b>끄면 싹 치워짐</b></div></div>
+<div class="part"><span class="e">🗄️</span><div><b>저장 장치 (SSD · 하드디스크)</b><small>파일을 오래 보관하는 곳</small></div><div class="o"><b>캐비닛.</b> 컴퓨터를 꺼도 그대로 남음</div></div>
+<div class="part"><span class="e">🖥️</span><div><b>모니터 · 프린터</b><small>출력 장치</small></div><div class="o">결과를 보여주는 <b>보고서 게시판</b></div></div>
+</div>
+${chk('컴퓨터를 끄면 내용이 사라지는 곳은 어디일까요?',['📋 책상 위 (메모리)','🗄️ 캐비닛 (저장 장치)'],0,'정답은 <b>책상 위(메모리)</b>입니다. 그래서 작업한 것은 꼭 <b>저장</b>해서 캐비닛에 넣어야 해요. 5장에서 자세히 배웁니다.')}`},
+{t:'Windows와 프로그램',h:`<h2>Windows와 프로그램은 뭐가 다른가요?</h2>
+<div class="one">Windows는 사무실 관리인, 프로그램은 업무별 도구입니다.</div>
+<div class="tw"><table><thead><tr><th>이름</th><th>비유</th><th>하는 일</th></tr></thead><tbody>
+<tr><td><b>Windows</b> (운영체제)</td><td>🧑‍💼 건물 관리인</td><td>전기·자리·서랍을 관리. 컴퓨터를 켜면 제일 먼저 출근</td></tr>
+<tr><td><b>Word</b></td><td>🖊️ 펜과 편지지</td><td>글·문서 쓰기</td></tr>
+<tr><td><b>Excel</b></td><td>🧮 계산기 + 장부</td><td>표 만들고 계산</td></tr>
+<tr><td><b>Edge · Chrome</b></td><td>📺 TV</td><td>인터넷 보기 (Claude도 여기서)</td></tr>
+<tr><td><b>Outlook</b></td><td>📬 우편함</td><td>메일과 일정</td></tr>
+</tbody></table></div>
+<p>"프로그램", "앱", "애플리케이션"은 모두 <b>같은 말</b>입니다.</p>
+<div class="say">"컴퓨터는 사무실이에요. Windows가 건물 관리인이고, 워드·엑셀은 그 안에서 쓰는 도구예요."</div>`}]},
+{id:'c2',icon:'🖥️',title:'2 · 화면 둘러보기',steps:[
+{t:'처음 보이는 화면',h:`<h2>컴퓨터를 켜면 보이는 화면</h2>
+<div class="one">바탕화면은 책상 표면, 아래 긴 줄은 도구 꽂이입니다.</div>
+<div class="tw"><table><thead><tr><th>이름</th><th>어디에</th><th>비유 · 하는 일</th></tr></thead><tbody>
+<tr><td><b>바탕화면</b></td><td>화면 전체 배경</td><td>책상 표면. 아이콘(작은 그림)을 올려 둘 수 있음</td></tr>
+<tr><td><b>작업 표시줄</b></td><td>맨 아래 긴 줄</td><td>도구 꽂이. 자주 쓰는 프로그램과 지금 열린 창이 보임</td></tr>
+<tr><td><b>시작 버튼</b> ⊞</td><td>작업 표시줄 가운데(또는 왼쪽)</td><td>모든 프로그램이 들어 있는 큰 서랍</td></tr>
+<tr><td><b>검색</b> 🔍</td><td>시작 버튼 옆</td><td>프로그램·파일 이름을 쳐서 찾기</td></tr>
+<tr><td><b>시계 · 알림</b></td><td>오른쪽 아래</td><td>시간, 와이파이, 소리, OneDrive 구름 ☁️ 아이콘</td></tr>
+</tbody></table></div>
+<div class="tip">💡 프로그램을 못 찾겠으면 키보드 <span class="k">⊞ Windows</span> 키를 누르고 이름을 치면 됩니다. 예: "워드"</div>`},
+{t:'창 다루기',h:`<h2>창의 오른쪽 위 버튼 세 개</h2>
+<div class="one">프로그램은 "창" 안에서 열립니다. 오른쪽 위 세 버튼만 알면 됩니다.</div>
+<div class="winbar"><span>📄 주간보고.docx - Word</span><em>─</em><em>□</em><em class="x">✕</em></div><div class="winbody"></div>
+<div class="tw"><table><thead><tr><th>버튼</th><th>이름</th><th>비유</th></tr></thead><tbody>
+<tr><td><b>─</b></td><td>최소화</td><td>서류를 잠깐 서랍(작업 표시줄)에 넣기. <b>닫힌 게 아님!</b></td></tr>
+<tr><td><b>□</b></td><td>최대화 / 이전 크기</td><td>책상 전체에 크게 펼치기 ↔ 작게</td></tr>
+<tr><td><b>✕</b></td><td>닫기</td><td>서류를 덮고 치우기. 저장 안 했으면 "저장할까요?"라고 물어봄</td></tr>
+</tbody></table></div>
+<p>창 여러 개를 오갈 때는 <span class="k">Alt</span> + <span class="k">Tab</span>. Alt를 누른 채 Tab을 톡톡 누르면 창이 차례로 바뀝니다.</p>
+${chk('─ (최소화)를 누르면 작업한 내용은?',['사라진다','그대로 있고 아래 작업 표시줄에 숨어 있다'],1,'최소화는 잠깐 치워 둔 것뿐입니다. 작업 표시줄의 그 프로그램 아이콘을 누르면 다시 나와요.')}`}]},
+{id:'c3',icon:'🖱️',title:'3 · 마우스와 키보드',steps:[
+{t:'마우스 다섯 가지 동작',h:`<h2>마우스로 할 수 있는 다섯 가지</h2>
+<div class="one">한 번 = 고르기, 두 번 = 열기, 오른쪽 = "이걸로 뭐 할 수 있어?"</div>
+<div class="tw"><table><thead><tr><th>동작</th><th>방법</th><th>뜻</th></tr></thead><tbody>
+<tr><td><b>클릭</b></td><td>왼쪽 버튼 한 번</td><td>고르기 · 누르기</td></tr>
+<tr><td><b>더블클릭</b></td><td>왼쪽 버튼 빠르게 두 번</td><td>파일·폴더 열기</td></tr>
+<tr><td><b>오른쪽 클릭</b></td><td>오른쪽 버튼 한 번</td><td>메뉴 열기 (복사, 이름 바꾸기, 공유…)</td></tr>
+<tr><td><b>드래그</b></td><td>누른 채로 끌고 가서 놓기</td><td>옮기기 · 여러 개 고르기</td></tr>
+<tr><td><b>휠</b></td><td>가운데 바퀴 굴리기</td><td>화면 위아래로 내리기</td></tr>
+</tbody></table></div>
+<p><b>아래 칸에서 직접 해 보세요.</b> 세 가지를 하면 초록색으로 바뀝니다.</p>
+<div class="pad"><div id="target" tabindex="0"><span class="big">📁</span><span id="tmsg">여기를 클릭 · 더블클릭 · 오른쪽 클릭 해 보세요</span></div>
+<div class="mlog"><div id="m-click"><span>👆 클릭</span><span>0</span></div><div id="m-dbl"><span>👆👆 더블클릭</span><span>0</span></div><div id="m-right"><span>🖱️ 오른쪽 클릭</span><span>0</span></div></div></div>`},
+{t:'꼭 알아야 할 키 8개',h:`<h2>키보드: 이 8개면 충분합니다</h2>
+<div class="one">외울 게 하나뿐이라면 <span class="k">Ctrl</span> + <span class="k">Z</span> (되돌리기). 실수 구조대입니다.</div>
+<div class="tw"><table><thead><tr><th>키</th><th>하는 일</th><th>기억법</th></tr></thead><tbody>
+<tr><td><span class="k">Ctrl</span>+<span class="k">Z</span></td><td><b>되돌리기</b></td><td>실수했다! 방금 전으로</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">S</span></td><td><b>저장</b></td><td>S = Save. 자주 누르기</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">C</span></td><td>복사</td><td>C = Copy</td></tr>
+<tr><td><span class="k">Ctrl</span>+<span class="k">V</span></td><td>붙여넣기</td><td>C 옆에 있는 V</td></tr>
+<tr><td><span class="k">Enter</span></td><td>확인 · 줄 바꾸기</td><td>"네, 진행"</td></tr>
+<tr><td><span class="k">Esc</span></td><td>취소 · 창 닫기</td><td>"아니요, 그만"</td></tr>
+<tr><td><span class="k">Alt</span>+<span class="k">Tab</span></td><td>창 바꾸기</td><td>책상 위 서류 바꿔 보기</td></tr>
+<tr><td><span class="k">⊞</span>+<span class="k">E</span></td><td>파일 탐색기 열기</td><td>E = Explorer (서랍 열기)</td></tr>
+</tbody></table></div>
+<div class="tip">💡 <span class="k">Ctrl</span>+<span class="k">C</span>처럼 "+"가 있으면: <b>Ctrl을 먼저 누른 채로</b> C를 톡 누르고, 둘 다 뗍니다.</div>`}]},
+{id:'c4',icon:'📁',title:'4 · 파일과 폴더',steps:[
+{t:'파일과 폴더',h:`<h2>파일은 서류, 폴더는 서류철</h2>
+<div class="one">컴퓨터에 있는 모든 것은 "파일"이고, 파일은 "폴더"에 담깁니다.</div>
+<div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>📄</b><strong>파일</strong>서류 한 장<br>(문서, 사진, 표)</div><div><b>📁</b><strong>폴더</strong>서류철<br>(파일 묶음)</div><div><b>🗂️</b><strong>폴더 안 폴더</strong>캐비닛 안의<br>칸막이</div></div>
+<p>파일 이름 끝에는 점(.) 뒤에 <b>꼬리표</b>가 붙습니다. 이걸 <b>확장자</b>라고 해요.</p>
+<div class="tw"><table><thead><tr><th>이름</th><th>꼬리표 뜻</th><th>열리는 프로그램</th></tr></thead><tbody>
+<tr><td>주간보고<b>.docx</b></td><td>워드 문서</td><td>Word</td></tr>
+<tr><td>입고현황<b>.xlsx</b></td><td>엑셀 표</td><td>Excel</td></tr>
+<tr><td>계약서<b>.pdf</b></td><td>인쇄본처럼 고정된 문서</td><td>Edge, Acrobat</td></tr>
+<tr><td>현장사진<b>.jpg</b></td><td>사진</td><td>사진 앱</td></tr>
+</tbody></table></div>`},
+{t:'파일 탐색기',h:`<h2>파일 탐색기 = 서류 캐비닛을 여는 창</h2>
+<div class="one"><span class="k">⊞</span> + <span class="k">E</span>를 누르면 열립니다. 노란 폴더 아이콘이에요.</div>
+<p>왼쪽 목록에 자주 보이는 이름들입니다.</p>
+<div class="tw"><table><thead><tr><th>이름</th><th>비유</th><th>무엇이 들어 있나</th></tr></thead><tbody>
+<tr><td>🖥️ <b>바탕화면</b></td><td>책상 표면</td><td>바탕화면에 보이는 파일들</td></tr>
+<tr><td>📄 <b>문서</b></td><td>내 캐비닛</td><td>내가 저장한 문서 (기본 위치)</td></tr>
+<tr><td>⬇️ <b>다운로드</b></td><td>현관 택배함</td><td>인터넷·메일에서 받은 파일이 자동으로 쌓이는 곳</td></tr>
+<tr><td>☁️ <b>OneDrive - 회사이름</b></td><td>회사 은행 금고</td><td>인터넷에 함께 보관되는 내 업무 파일 (6장)</td></tr>
+</tbody></table></div>
+<div class="tip">💡 "메일로 받은 파일이 어디 갔지?" → 대부분 <b>다운로드</b> 폴더에 있습니다.</div>
+${chk('메일 첨부파일을 내려받으면 보통 어디로 갈까요?',['📄 문서','⬇️ 다운로드','🖥️ 바탕화면'],1,'인터넷이나 메일에서 받은 파일은 기본적으로 <b>다운로드</b> 폴더(현관 택배함)로 갑니다. 필요한 건 제자리(OneDrive 폴더)로 옮겨 두세요.')}`},
+{t:'폴더 만들고 이름 짓기',h:`<h2>내 폴더 만들기</h2>
+<div class="one">빈 곳 오른쪽 클릭 → 새로 만들기 → 폴더</div>
+<ol class="do">
+<li>파일 탐색기에서 폴더를 만들 곳을 엽니다 (예: OneDrive - 회사이름).</li>
+<li>파일이 없는 <b>빈 곳</b>에서 <b>오른쪽 클릭</b> → <b>새로 만들기</b> → <b>폴더</b></li>
+<li>이름을 치고 <span class="k">Enter</span>. 예: <b>2026 입고관리</b></li>
+<li>이름을 바꾸고 싶으면 폴더를 한 번 클릭하고 <span class="k">F2</span> (또는 오른쪽 클릭 → 이름 바꾸기)</li>
+</ol>
+<div class="tip">💡 파일 이름 앞에 날짜를 붙이면 순서대로 정렬돼서 찾기 쉬워요.<br><b>2026-12-21_주간보고.docx</b> · <b>2026-12-28_주간보고.docx</b><br>"최종", "진짜최종" 대신 날짜를 쓰세요.</div>`}]},
+{id:'c5',icon:'💾',title:'5 · 저장이란',steps:[
+{t:'저장 = 캐비닛에 넣기',h:`<h2>"저장"은 왜 해야 하나요?</h2>
+<div class="one">작업 중인 내용은 책상 위(메모리)에 있어요. 저장해야 캐비닛(저장 장치)에 들어갑니다.</div>
+<div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>✍️</b><strong>작업 중</strong>책상 위에<br>펼쳐 둔 상태</div><div><b>💾</b><strong>Ctrl + S</strong>캐비닛에<br>넣기</div><div><b>🗄️</b><strong>저장됨</strong>꺼도<br>남아 있음</div></div>
+<div class="ana">책상 위에 펼친 서류는 <b>퇴근할 때 청소부가 다 치웁니다</b>(컴퓨터를 끄거나, 전기가 나가거나, 프로그램이 멈추면). 캐비닛에 넣어 둔 것만 내일 아침에도 있습니다.</div>
+<div class="tip">💡 습관: 몇 줄 쓸 때마다 <span class="k">Ctrl</span>+<span class="k">S</span>. 그런데 6장의 OneDrive를 쓰면 이 걱정이 거의 없어집니다. (자동 저장)</div>`},
+{t:'"어디에 저장했지?"',h:`<h2>가장 흔한 문제: "어디에 저장했더라?"</h2>
+<div class="one">처음 저장할 때 나오는 창에서 "어디에"를 꼭 보고 고르세요.</div>
+<ol class="do">
+<li>워드에서 <b>파일</b> → <b>다른 이름으로 저장</b> (처음 저장이면 <span class="k">Ctrl</span>+<span class="k">S</span>도 같은 창)</li>
+<li>왼쪽(또는 위)에서 <b>저장할 곳</b>을 고릅니다 → <b>OneDrive - 회사이름</b> 추천</li>
+<li>파일 이름을 쓰고 <b>저장</b></li>
+<li>워드 맨 위 제목 줄에 파일 이름과 위치가 보이는지 확인</li>
+</ol>
+<p>저장할 수 있는 곳은 크게 네 군데입니다.</p>
+<div class="tw"><table><thead><tr><th>어디에</th><th>비유</th><th>다른 PC·폰에서</th><th>PC 고장 나면</th></tr></thead><tbody>
+<tr><td>🖥️ 바탕화면</td><td>책상 표면에 쌓기</td><td class="no">못 봄</td><td class="no">같이 사라짐</td></tr>
+<tr><td>📄 내 PC 문서</td><td>내 자리 캐비닛</td><td class="no">못 봄</td><td class="no">같이 사라짐</td></tr>
+<tr><td>🔌 USB</td><td>들고 다니는 봉투</td><td>꽂으면 봄</td><td class="no">잃어버리면 끝</td></tr>
+<tr><td>☁️ OneDrive</td><td>은행 금고</td><td class="yes">어디서나 봄</td><td class="yes">그대로 남음</td></tr>
+</tbody></table></div>
+${chk('PC가 고장 나도 파일이 남아 있는 곳은?',['🖥️ 바탕화면','🔌 USB','☁️ OneDrive'],2,'OneDrive는 파일을 인터넷 너머 금고에도 보관하기 때문에, PC가 고장 나도 새 PC에서 로그인하면 그대로 있습니다. 그래서 제가 OneDrive를 좋아해요. 다음 장에서 이유를 하나씩 보여드릴게요.')}`}]},
+{id:'c6',icon:'☁️',title:'6 · OneDrive를 좋아하는 이유',steps:[
+{t:'OneDrive가 뭔가요',h:`<h2>OneDrive = 인터넷에 있는 내 서랍</h2>
+<div class="one">내 PC의 폴더와, 인터넷 금고에 있는 폴더가 <b>자동으로 똑같이</b> 맞춰집니다.</div>
+<div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>💻</b><strong>회사 PC</strong>여기서 저장하면</div><div><b>☁️</b><strong>OneDrive 금고</strong>자동으로 올라가고</div><div><b>📱🏠</b><strong>폰 · 다른 PC</strong>거기서도 똑같이 보임</div></div>
+<div class="ana">현금을 장롱에 두면 집에서만 꺼낼 수 있지만, <b>은행에 맡기면</b> 어느 ATM에서나 꺼낼 수 있죠. 장롱에 불이 나도 돈은 은행에 있습니다. OneDrive는 <b>파일을 맡기는 은행</b>입니다. 이렇게 PC와 금고를 똑같이 맞추는 걸 <b>동기화</b>라고 해요.</div>
+<p>회사가 Microsoft 365를 쓰면 회사 계정마다 OneDrive가 하나씩 있습니다. 파일 탐색기 왼쪽의 <b>"OneDrive - 회사이름"</b>이 바로 그것입니다.</p>`},
+{t:'좋아하는 이유 ① ② ③',h:`<h2>제가 OneDrive에 저장하는 이유 (1)</h2>
+<div class="one">어디서나 · 안전하게 · 저장 버튼 없이</div>
+<div class="why">
+<div><i>🌏</i><b>① 어디서나 같은 파일</b><span>회사 PC에서 쓰던 엑셀을 회의실 노트북, 휴대폰 OneDrive 앱에서 그대로 엽니다. USB 들고 다닐 일이 없어요.</span></div>
+<div><i>🛡️</i><b>② PC가 고장 나도 안전</b><span>PC 고장, 노트북 분실, 바이러스가 생겨도 파일은 금고에 있습니다. 새 PC에 로그인만 하면 다 돌아와요.</span></div>
+<div style="grid-column:1/-1"><i>💾</i><b>③ 자동 저장</b><span>OneDrive에 있는 워드·엑셀·파워포인트 파일은 왼쪽 위 <b>자동 저장</b> 스위치가 켜집니다. 몇 초마다 알아서 저장돼서, <span class="k">Ctrl</span>+<span class="k">S</span>를 잊거나 프로그램이 갑자기 꺼져도 작업이 남아 있어요. (내 PC에만 있는 파일은 이 스위치가 꺼져 있습니다)</span></div>
+</div>
+<div class="say">"계장님, 저는 파일을 전부 OneDrive에 둬요. 은행에 맡긴 거라 컴퓨터가 고장 나도 안 없어지고, 휴대폰으로도 보이고, 저장 버튼을 깜빡해도 알아서 저장돼요."</div>`},
+{t:'좋아하는 이유 ④ ⑤ ⑥',h:`<h2>제가 OneDrive에 저장하는 이유 (2)</h2>
+<div class="one">되돌리고 · 살려내고 · 링크 하나로 공유</div>
+<div class="why">
+<div><i>⏪</i><b>④ 어제 버전으로 되돌리기</b><span>잘못 고치고 저장해 버렸어도 괜찮아요. 파일 <b>오른쪽 클릭 → 버전 기록</b>에서 어제, 지난주 버전을 골라 되살릴 수 있습니다.</span></div>
+<div><i>♻️</i><b>⑤ 지운 파일 살리기</b><span>실수로 지운 파일도 OneDrive <b>휴지통</b>에서 꺼낼 수 있습니다. 회사 계정은 보통 꽤 오래(기본 약 93일) 보관돼요. (회사 설정에 따라 다름)</span></div>
+<div style="grid-column:1/-1"><i>🔗</i><b>⑥ 첨부 대신 링크로 공유</b><span>메일에 파일을 붙이면 "최종_수정2" 사본이 여러 개 생기죠. OneDrive에서 <b>공유 → 링크 복사</b>로 보내면 모두가 <b>같은 한 파일</b>을 봅니다. 내가 고치면 받은 사람도 바로 최신본. 큰 파일도 메일 용량 걱정이 없어요. 여러 명이 동시에 같이 고칠 수도 있습니다.</span></div>
+</div>
+${chk('어제 잘못 고쳐서 저장해 버린 엑셀, 어떻게 되살릴까요?',['포기하고 다시 만든다','오른쪽 클릭 → 버전 기록에서 어제 것 고르기'],1,'OneDrive는 저장할 때마다 이전 버전을 기억합니다. <b>버전 기록</b>에서 원하는 날짜를 골라 <b>복원</b>하면 됩니다.')}`},
+{t:'좋아하는 이유 ⑦',h:`<h2>제가 OneDrive에 저장하는 이유 (3)</h2>
+<div class="one">Claude가 내 파일을 찾아 줄 수 있어요.</div>
+<div class="why"><div style="grid-column:1/-1"><i>🤖</i><b>⑦ Claude 비서가 찾아서 정리해 줌</b><span>회사 계정을 Claude에 연결하면(7일 과정 Day 4), Claude가 <b>회사 OneDrive에 있는 내 파일</b>을 찾아 읽고 요약·비교해 줄 수 있습니다. "11월, 12월 실적 엑셀 비교해줘"가 가능한 건 파일이 OneDrive에 있기 때문이에요. 내 PC 바탕화면에만 있는 파일은 Claude가 볼 수 없습니다.</span></div></div>
+<p>정리하면, 제가 OneDrive를 좋아하는 이유 일곱 가지입니다.</p>
+<div class="tw"><table><tbody>
+<tr><td>🌏 어디서나</td><td>🛡️ 고장 나도 안전</td><td>💾 자동 저장</td><td>⏪ 버전 되돌리기</td></tr>
+<tr><td>♻️ 지운 것 살리기</td><td>🔗 링크 공유 · 함께 편집</td><td colspan="2">🤖 Claude가 찾아 줌</td></tr>
+</tbody></table></div>
+<div class="say">"OneDrive에 두면 컴퓨터가 고장 나도 안전하고, 실수해도 어제 걸로 돌릴 수 있고, 나중에 Claude한테 '그 파일 찾아서 정리해줘' 할 수도 있어요. 그래서 저는 무조건 OneDrive에 저장해요."</div>`},
+{t:'따라 하기: OneDrive에 저장',h:`<h2>따라 하기: OneDrive에 저장하는 법</h2>
+<div class="one">처음 한 번만 "어디에"를 OneDrive로 고르면, 그다음부터는 거기에 계속 있습니다.</div>
+<ol class="do">
+<li><b>확인:</b> 오른쪽 아래 시계 옆에 <b>파란 구름 ☁️</b> 아이콘이 있으면 OneDrive가 켜져 있는 겁니다. (회색이거나 없으면 IT 담당자에게 문의)</li>
+<li><span class="k">⊞</span>+<span class="k">E</span> → 왼쪽 <b>OneDrive - 회사이름</b> 클릭 → 업무용 폴더를 하나 만듭니다 (4장).</li>
+<li>워드에서 <b>파일 → 다른 이름으로 저장</b> → <b>OneDrive - 회사이름</b> → 방금 만든 폴더 → <b>저장</b></li>
+<li>워드 왼쪽 위 <b>자동 저장</b> 스위치가 <b>켬</b>으로 바뀐 것을 확인합니다.</li>
+<li>바탕화면·다운로드에 있던 업무 파일은 OneDrive 폴더로 <b>드래그</b>해서 옮겨 둡니다.</li>
+</ol>
+<p><b>파일 옆 작은 아이콘 읽는 법</b></p>
+<div class="icons"><div><b>☁️</b>구름<br>금고에만 있음. 열면 그때 내려받음</div><div><b>✅</b>초록 체크<br>금고에도, 이 PC에도 있음</div><div><b>🔄</b>둥근 화살표<br>지금 맞추는 중 (잠깐 기다리기)</div></div>
+<div class="tip">💡 회사에 따라 바탕화면·문서 폴더가 처음부터 OneDrive로 자동 백업되도록 설정되어 있기도 합니다. 파일 탐색기에서 바탕화면 폴더 아이콘에 구름·체크 표시가 있으면 이미 OneDrive에 들어가 있는 거예요.</div>`},
+{t:'주의: 회사 것 ≠ 개인 것',h:`<h2>주의: OneDrive가 두 개일 수 있어요</h2>
+<div class="one">"OneDrive - 회사이름"은 회사 금고, "OneDrive - Personal"은 개인 금고. 이름만 같고 완전히 다른 곳입니다.</div>
+<div class="tw"><table><thead><tr><th></th><th>☁️ OneDrive - 회사이름</th><th>☁️ OneDrive - Personal</th></tr></thead><tbody>
+<tr><td>로그인</td><td>이름@회사.com</td><td>개인 메일 (outlook.com, gmail 등)</td></tr>
+<tr><td>관리</td><td>회사 IT</td><td>나 혼자</td></tr>
+<tr><td>업무 파일</td><td class="yes">여기에 ✔</td><td class="no">넣지 않기 ✘</td></tr>
+<tr><td>Claude 연결</td><td class="yes">회사 계정 연결 시 찾아 줌</td><td class="no">회사 연결로는 안 보임</td></tr>
+</tbody></table></div>
+<div class="warn">⚠️ 업무 파일은 꼭 <b>회사</b> OneDrive에. 개인 OneDrive에 회사 파일을 두면 회사 보안 규칙이 적용되지 않고, 퇴사·이동 때 문제가 될 수 있습니다.</div>
+${chk('업무용 엑셀은 어디에 저장할까요?',['OneDrive - Personal','OneDrive - 회사이름'],1,'업무 파일은 <b>회사 OneDrive</b>에 저장합니다. 회사 보안이 적용되고, Claude 회사 계정 연결로도 찾을 수 있어요.')}`}]},
+{id:'c7',icon:'🚀',title:'7 · 다음 계단',steps:[
+{t:'여기까지 오셨으면',h:`<h2>🎉 첫 계단을 다 올라왔습니다</h2>
+<div class="one">컴퓨터 = 사무실, 저장 = 캐비닛, OneDrive = 은행 금고. 이 세 가지면 충분합니다.</div>
+<div class="tw"><table><thead><tr><th>장</th><th>기억할 한 줄</th></tr></thead><tbody>
+<tr><td>1 컴퓨터</td><td>듣고 → 생각하고 → 보관하고 → 보여주는 성실한 직원</td></tr>
+<tr><td>2 화면</td><td>바탕화면은 책상, ─ 는 숨기기, ✕ 는 닫기</td></tr>
+<tr><td>3 마우스 · 키보드</td><td>두 번 = 열기, 오른쪽 = 메뉴, Ctrl+Z = 구조대</td></tr>
+<tr><td>4 파일 · 폴더</td><td>파일은 서류, 폴더는 서류철, 받은 파일은 다운로드</td></tr>
+<tr><td>5 저장</td><td>책상 위는 꺼지면 사라짐, 저장해야 캐비닛에</td></tr>
+<tr><td>6 OneDrive</td><td>어디서나 · 안전 · 자동 저장 · 되돌리기 · 살리기 · 링크 공유 · Claude</td></tr>
+</tbody></table></div>
+<p><b>다음은 이 순서로 가세요.</b></p>
+<div class="path">
+<a href="./"><span class="n">📘</span><div><b>2단계 · Claude 업무 자동화 7일 과정</b><span>계정·클라우드 → Microsoft 365 → Claude → 보안 → 실전 부탁 → 결과물 형식 → GitHub</span></div></a>
+<a href="tools.html"><span class="n">🛠️</span><div><b>3단계 · 도구 교육</b><span>터미널 → VS Code → Git → Claude Code (조금 더 어려움)</span></div></a>
+</div>`}]}
+];
+
+// 평탄화
+const FLAT=[];CH.forEach((c,ci)=>c.steps.forEach((s,si)=>FLAT.push({ci,si,id:c.id+'-'+(si+1)})));
+const seen=new Set(store.get('seen',[]));
+let pos=0;
+function rnav(){$('nav').innerHTML=CH.map((c,ci)=>{const cur=FLAT[pos].ci===ci;return `<button type="button" class="ch${cur?' on':''}" data-ch="${ci}"><span>${c.icon}</span> ${c.title}<span class="dots">${c.steps.map((s,si)=>{const id=c.id+'-'+(si+1);const isc=cur&&FLAT[pos].si===si;return `<i class="${isc?'c':seen.has(id)?'d':''}"></i>`}).join('')}</span></button>`}).join('')}
+function render(){const f=FLAT[pos],c=CH[f.ci],s=c.steps[f.si];
+ seen.add(f.id);store.set('seen',[...seen]);store.set('pos',pos);
+ $('stage').innerHTML=s.h;$('crumb').textContent=`${c.icon} ${c.title} · ${f.si+1} / ${c.steps.length}`;$('ptitle').textContent=s.t;
+ const n=FLAT.filter(x=>seen.has(x.id)).length;$('plabel').textContent=`${n} / ${FLAT.length}`;$('pfill').style.width=Math.round(n/FLAT.length*100)+'%';
+ $('prev').disabled=pos===0;
+ const last=pos===FLAT.length-1;$('next').textContent=last?'📘 7일 과정으로 →':(FLAT[pos+1].ci!==f.ci?'다음 장: '+CH[FLAT[pos+1].ci].title.replace(/^\d+ · /,'')+' →':'다음 →');
+ $('where').textContent=`전체 ${pos+1} / ${FLAT.length}`;
+ if(location.hash!=='#'+f.id)history.replaceState(null,'','#'+f.id);
+ if(document.getElementById('stairs'))stairs();
+ if(document.getElementById('target'))mouse();
+ rnav();document.body.classList.remove('open');window.scrollTo(0,0)}
+function stairs(){$('stairs').innerHTML=CH.slice(1).map((c,i)=>{const ci=i+1;const all=c.steps.every((s,si)=>seen.has(c.id+'-'+(si+1)));const h=30+i*11;const firstUndone=CH.slice(1).findIndex(x=>!x.steps.every((s,si)=>seen.has(x.id+'-'+(si+1))))+1;return `<button type="button" class="stair${ci===CH.length-1?' goal':''}${all?' done':''}${ci===firstUndone?' next':''}" style="height:${h}%" data-ch="${ci}"><b>${c.icon}</b>${c.title.replace(/^\d+ · /,'')}</button>`}).join('')}
+function go(p){pos=Math.max(0,Math.min(FLAT.length-1,p));render()}
+$('prev').addEventListener('click',()=>go(pos-1));
+$('next').addEventListener('click',()=>{if(pos===FLAT.length-1){location.href='./';return}go(pos+1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){go(FLAT.findIndex(f=>f.ci===+b.dataset.ch))}});
+$('menu').addEventListener('click',()=>document.body.classList.toggle('open'));
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)});
+addEventListener('hashchange',()=>{const i=FLAT.findIndex(f=>f.id===location.hash.slice(1));if(i>=0&&i!==pos)go(i)});
+// 확인 문제
+$('stage').addEventListener('click',e=>{const b=e.target.closest('.chk button');if(!b)return;const box=b.closest('.chk');const ans=+box.dataset.ans,i=+b.dataset.i;box.querySelectorAll('button').forEach((x,xi)=>{x.classList.remove('r','w');if(xi===ans)x.classList.add('r');else if(xi===i)x.classList.add('w')});const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=(i===ans?'⭕ 맞아요! ':'❌ 아쉬워요. ')+ex.innerHTML.replace(/^(⭕ 맞아요! |❌ 아쉬워요. )/,'')});
+// 마우스 연습
+function mouse(){const t=$('target');const cnt={click:0,dbl:0,right:0};let timer=null;
+ const up=(k,msg)=>{cnt[k]++;const el=$('m-'+k);el.lastElementChild.textContent=cnt[k];el.classList.add('ok');$('tmsg').textContent=msg;if(cnt.click&&cnt.dbl&&cnt.right)$('tmsg').textContent='🎉 세 가지 모두 성공! [다음 →]을 누르세요.'};
+ t.addEventListener('click',()=>{clearTimeout(timer);timer=setTimeout(()=>up('click','👆 클릭 = 골랐어요'),260)});
+ t.addEventListener('dblclick',()=>{clearTimeout(timer);up('dbl','📂 더블클릭 = 폴더가 열렸어요!');t.querySelector('.big').textContent='📂'});
+ t.addEventListener('contextmenu',e=>{e.preventDefault();up('right','📋 오른쪽 클릭 = 메뉴 (복사 · 이름 바꾸기 · 공유…)')})}
+const start=FLAT.findIndex(f=>f.id===location.hash.slice(1));
+go(start>=0?start:store.get('pos',0));
+}
+</script>
+</body>
+</html>
